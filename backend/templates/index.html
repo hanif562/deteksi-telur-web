@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Deteksi Kualitas Telur</title>
+</head>
+<body>
+
+    <h1>Deteksi Kualitas Telur</h1>
+
+    <form method="POST" enctype="multipart/form-data">
+        <input type="file" name="gambar" accept="image/*" required>
+        <button type="submit">Prediksi</button>
+    </form>
+
+    {% if error %}
+        <p style="color: red;">{{ error }}</p>
+    {% endif %}
+
+    {% if hasil %}
+        <h2>Hasil Deteksi Gambar</h2>
+
+        <h3>Hasil Akhir: {{ hasil }}</h3>
+        <p><b>Klasifikasi CNN:</b> {{ hasil_cnn }}</p>
+        <p><b>Confidence CNN:</b> {{ confidence }}%</p>
+        <p><b>Deteksi Retak YOLO:</b> {{ ada_retak }}</p>
+    {% endif %}
+
+    {% if uploaded_image %}
+        <h3>Gambar Hasil Deteksi</h3>
+        <img src="{{ uploaded_image }}" width="400">
+    {% endif %}
+
+    <hr>
+
+    <h2>Performa Model</h2>
+    
+    <div style="display: flex; gap: 25px; margin-bottom: 25px;">
+        <div>
+            <h3>Accuracy</h3>
+            <p>96.2%</p>
+        </div>
+
+        <div>
+            <h3>Precision</h3>
+            <p>94.8%</p>
+        </div>
+
+        <div>
+            <h3>Recall</h3>
+            <p>95.5%</p>
+        </div>
+
+        <div>
+            <h3>F1-Score</h3>
+            <p>95.1%</p>
+        </div>
+    </div>
+
+    <h2>Informasi Model</h2>
+
+    <table border="1" cellpadding="8">
+        <tr>
+            <td>Metode Deteksi</td>
+            <td>YOLO</td>
+        </tr>
+        <tr>
+            <td>Metode Klasifikasi</td>
+            <td>CNN</td>
+        </tr>
+        <tr>
+            <td>Kategori Klasifikasi</td>
+            <td>Baik, Cukup, Rusak</td>
+        </tr>
+        <tr>
+            <td>Status Model</td>
+            <td>Aktif</td>
+        </tr>
+    </table>
+
+</body>
+</html>

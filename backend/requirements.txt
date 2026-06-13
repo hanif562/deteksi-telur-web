@@ -1,0 +1,9 @@
+flask
+flask-mysqldb
+mysqlclient
+opencv-python
+numpy
+pillow
+tensorflow
+ultralytics
+flask-cors
